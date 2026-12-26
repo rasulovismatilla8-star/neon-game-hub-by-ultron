@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#07060f">
+<title>Игротека: 10 неоновых игр</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgCanvas" class="bg" aria-hidden="true"></canvas>
+
+<main id="hub" class="hub">
+  <header class="hub-head">
+    <h1 class="hub-title">Игротека</h1>
+    <p class="hub-subtitle">10 неоновых мини-игр</p>
+  </header>
+  <div class="games-grid" id="gamesGrid"></div>
+  <p class="hub-hint">Выберите игру, чтобы начать. Управление: мышь, касание или стрелки и пробел. P или Esc ставит паузу.</p>
+</main>
+
+<canvas id="gameCanvas" class="game-canvas hidden"></canvas>
+
+<div id="gameUI" class="game-ui hidden">
+  <div class="info">
+    <div class="label">Очки</div>
+    <div class="value" id="scoreVal">0</div>
+  </div>
+  <div class="info">
+    <div class="label">Рекорд</div>
+    <div class="value" id="highVal">—</div>
+  </div>
+  <div class="info hidden" id="timeBox">
+    <div class="label">Время</div>
+    <div class="value" id="timeVal">0</div>
+  </div>
+  <div class="spacer"></div>
+  <button id="btnPause" class="neon-btn">Пауза</button>
+  <button id="btnBack" class="neon-btn alt">Меню</button>
+</div>
+
+<div id="overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2 id="overlayTitle">Игра окончена</h2>
+    <p class="badge hidden" id="newBadge">Новый рекорд!</p>
+    <div class="result">
+      <div><span class="label">Очки</span><span class="value" id="overlayScore">0</span></div>
+      <div><span class="label">Рекорд</span><span class="value" id="overlayHigh">0</span></div>
+    </div>
+    <div class="overlay-actions">
+      <button id="btnRestart" class="neon-btn solid">Ещё раз</button>
+      <button id="btnHub" class="neon-btn">В меню</button>
+      <button id="btnShare" class="neon-btn alt">Поделиться</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+<button id="btnSound" class="sound-btn" aria-pressed="true">Звук: вкл</button>
+<script src="script.js" defer></script>
+</body>
+</html>

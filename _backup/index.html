@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Игротека: 10 неоновых игр</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bgCanvas" class="fixed-bg"></canvas>
+<div id="hub" class="hub">
+  <div class="hub-content">
+    <h1 class="hub-title">Игротека</h1>
+    <p class="hub-subtitle">10 неоновых мини-игр</p>
+    <div class="games-grid" id="gamesGrid"></div>
+    <div class="hub-hint">Выберите игру, чтобы начать. Клавиши: ← ↑ → ↓, P или Esc — пауза.</div>
+  </div>
+</div>
+<canvas id="gameCanvas" class="game-canvas hidden"></canvas>
+<div id="gameUI" class="game-ui hidden">
+  <div class="info">
+    <div class="label">ОЧКИ</div>
+    <div class="value" id="scoreVal">0</div>
+  </div>
+  <div class="info">
+    <div class="label">РЕКОРД</div>
+    <div class="value" id="highVal">0</div>
+  </div>
+  <button id="btnPause" class="neon-btn">Пауза</button>
+  <button id="btnBack" class="neon-btn neon-primary">Меню</button>
+</div>
+<div id="overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2 id="overlayTitle">Игра окончена</h2>
+    <div class="result">
+      <div><span class="label">ОЧКИ</span><span class="value" id="overlayScore">0</span></div>
+      <div><span class="label">РЕКОРД</span><span class="value" id="overlayHigh">0</span></div>
+    </div>
+    <div class="overlay-actions">
+      <button id="btnRestart" class="neon-btn neon-primary">Ещё раз</button>
+      <button id="btnHub" class="neon-btn">В меню</button>
+      <button id="btnShare" class="neon-btn neon-outline">Поделиться</button>
+    </div>
+  </div>
+</div>
+<button id="btnSound" class="sound-btn">Звук: ВКЛ</button>
+<script src="script.js" defer></script>
+</body>
+</html>
